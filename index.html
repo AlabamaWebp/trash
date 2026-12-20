@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Численные методы · 50 вопросов и ответов</title>
+<style>
+* { box-sizing: border-box }
+body {
+  margin: 0 auto; padding: 0 24px 48px; max-width: 930px;
+  background: #fff; color: #354052;
+  font: 16px/1.45 "Segoe UI", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+header, .search { display: flex; align-items: center }
+header { gap: 16px; padding: 24px 0 18px; border-bottom: 1px solid #cfd7df; color: #617083; font-size: 14px }
+h1, h2, p, ol { margin: 0 }
+h1, h2 { color: #172131; font-weight: 650 }
+h1 { font-size: 25px; letter-spacing: -.025em; line-height: 1.25 }
+.search { margin-left: auto; gap: 8px; font-size: 13px }
+kbd { border: 1px solid #d5dce3; border-radius: 5px; background: #f7f9fb; padding: 2px 7px; color: #39495b; font: 600 12px/1.45 "Segoe UI", system-ui, sans-serif }
+article { position: relative; padding: 18px 0 18px 56px; break-inside: avoid }
+article + article { border-top: 1px solid #e1e6eb }
+h2 { font-size: 18px; line-height: 1.38; letter-spacing: -.01em }
+.number { position: absolute; left: 0; top: 20px; font-size: 15px; color: #627186; font-weight: 600; font-variant-numeric: tabular-nums }
+h2 + :not(.answer) { margin-top: 9px }
+ol { padding-left: 1.6em }
+li { padding-left: .2em }
+li + li { margin-top: 3px }
+li::marker, td b { color: #657388; font-weight: 600; font-variant-numeric: tabular-nums }
+.correct, .correct::marker, .answer { font-weight: 600; color: #076546 }
+.answer { display: flex; align-items: baseline; gap: 11px; width: fit-content; max-width: 100%; padding: 6px 12px; margin-top: 10px; background: #e7f7ef; border-radius: 6px }
+.answer::before { content: ""; flex: none; width: 5px; height: 10px; margin: 0 1px 0 2px; border: solid #078356; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(1px) }
+table { width: 100%; border-spacing: 0; font-size: 15px; line-height: 1.4; border: 1px solid #dfe5eb; border-radius: 6px; overflow: hidden }
+td { vertical-align: top; padding: 6px 12px 6px 35px }
+td:first-child { width: 42%; background: #f8fafc }
+td + td { border-left: 1px solid #dfe5eb }
+tr + tr td { border-top: 1px solid #e4e9ef }
+td b { display: inline-block; margin-left: -24px; width: 20px }
+.equations td:first-child { width: 26% }
+.math { font: 18px/1.5 "Cambria Math", "Times New Roman", serif; color: #152238 }
+sub, sup { font-size: 75%; line-height: 0 }
+.graph { display: flex; align-items: center; gap: 42px }
+.graph img { width: 245px; max-width: 100%; height: auto }
+.graph li + li { margin-top: 6px }
+@media (max-width: 680px) {
+  body { padding: 0 15px 25px; font-size: 15px }
+  header { gap: 8px; justify-content: space-between; flex-wrap: wrap; font-size: 13px; padding: 16px 0 12px }
+  h1 { font-size: 21px }
+  .search { display: none }
+  article { padding: 15px 0 }
+  h2 { font-size: 17px }
+  .number { position: static; font-size: 15px; margin-right: 5px }
+  table { font-size: 14px }
+  td { padding: 5px 6px 5px 24px }
+  td b { width: 14px; margin-left: -18px }
+  .equations td { display: block; width: 100% !important; border-left: 0 }
+  .equations td + td { border-top: 0 }
+  .math { font-size: 16px }
+  .graph { gap: 15px }
+  .graph img { width: 49% }
+  .graph ol { padding-left: 1.25em }
+}
+@media (max-width: 365px) {
+  .graph { flex-direction: column; align-items: start; gap: 6px }
+  .graph img { width: 200px; align-self: center }
+}
+@media print {
+  body { max-width: none; font-size: 10pt; padding: 0 }
+  article { padding-top: 10px; padding-bottom: 10px }
+  .number { top: 10px }
+  h2 { font-size: 11pt }
+  table { font-size: 9pt }
+  .search { display: none }
+  .answer { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Численные методы</h1>
+  <span>50 вопросов</span>
+  <span class="search">Поиск <kbd>Ctrl + F</kbd></span>
+</header>
+<main>
+<article id="q1">
+<h2><span class="number">№1</span> Установите соответствие между выражениями, содержащимися в столбцах таблицы:</h2>
+<table aria-label="Задание на соответствие"><tbody>
+<tr><td><b>1.</b> Абсолютная погрешность</td><td><b>A.</b> максимальное возможное значение погрешности</td></tr>
+<tr><td><b>2.</b> Относительная погрешность</td><td><b>B.</b> разность между точным значением и приближенным значением, полученным в результате вычисления или измерения</td></tr>
+<tr><td><b>3.</b> Теоретическая оценка погрешности</td><td><b>C.</b> модуль отношения абсолютной погрешности к точному значению</td></tr>
+</tbody></table>
+<p class="answer" aria-label="Ответ">1B, 2C, 3A</p>
+</article>
+<article id="q2">
+<h2><span class="number">№2</span> Погрешность возникает из-за того, что:</h2>
+<ol>
+<li class="correct">математическая модель является лишь приближением к решаемой задаче</li>
+<li class="correct">имеются ошибки в исходных данных</li>
+<li>вычисления ведутся вручную, а не на компьютере</li>
+<li class="correct">имеются вычислительные ошибки (ошибки округления)</li>
+</ol>
+<p class="answer" aria-label="Ответ">1, 2, 4</p>
+</article>
+<article id="q3">
+<h2><span class="number">№3</span> Установите соответствие между формулами и математическими терминами, содержащимися в разных столбцах таблицы:</h2>
+<table aria-label="Задание на соответствие"><tbody>
+<tr><td><b>1.</b> f(x<sub>0</sub>; x<sub>1</sub>; …; x<sub>n</sub>)</td><td><b>A.</b> Функция n+1 переменной</td></tr>
+<tr><td><b>2.</b> Δ<sup>n</sup>y<sub>0</sub></td><td><b>B.</b> Раздельная разность n-го порядка</td></tr>
+<tr><td><b>3.</b> F(x<sub>0</sub>, x<sub>1</sub>, …, x<sub>n</sub>)</td><td><b>C.</b> Конечная разность n-го порядка</td></tr>
+</tbody></table>
+<p class="answer" aria-label="Ответ">1B, 2C, 3A</p>
+</article>
+<article id="q4">
+<h2><span class="number">№4</span> Укажите правильную последовательность действий, необходимых для записи таблицы разностных отношений:</h2>
+<ol>
+<li>Вычислить и записать столбец значений разностных отношений 1-го порядка f(x<sub>i</sub>; x<sub>i+1</sub>), i=0,…,n−1;</li>
+<li>Записать столбец значений интерполируемой функции в узлах интерполирования от f(x<sub>0</sub>) до f(x<sub>n</sub>);</li>
+<li>Продолжить заполнение таблицы, вычисляя последовательно разности более высоких порядков;</li>
+<li>Записать столбец значений узлов интерполирования от x<sub>0</sub> до x<sub>n</sub> включительно.</li>
+</ol>
+<p class="answer" aria-label="Ответ">4 → 2 → 1 → 3</p>
+</article>
+<article id="q5">
+<h2><span class="number">№5</span> Погрешность интерполирования будет меньше, если:</h2>
+<ol>
+<li>уменьшить степень интерполяционного многочлена</li>
+<li class="correct">увеличить количество узлов интерполирования</li>
+<li class="correct">значения производных интерполируемой функции на отрезке интерполирования будут равномерно ограничены</li>
+<li class="correct">узлы интерполирования расположены ближе к точке интерполирования</li>
+</ol>
+<p class="answer" aria-label="Ответ">2, 3, 4</p>
+</article>
+<article id="q6">
+<h2><span class="number">№6</span> Для вычисления раздельной разности n-го порядка необходим ____ узел интерполирования.</h2>
+<p class="answer" aria-label="Ответ">n + 1</p>
+</article>
+<article id="q7">
+<h2><span class="number">№7</span> Интерполяционные многочлены Лагранжа и Ньютона ____ для одних и тех же узлов интерполирования.</h2>
+<p class="answer" aria-label="Ответ">тождественно равны</p>
+</article>
+<article id="q8">
+<h2><span class="number">№8</span> Закончите определение:</h2>
+<p>Узлы интерполирования называются равноотстоящими, если они делят отрезок интерполирования ____.</p>
+<p class="answer" aria-label="Ответ">на равные части</p>
+</article>
+<article id="q9">
+<h2><span class="number">№9</span> Для того, чтобы выполнить интерполирование значения функции в точке x необходимы следующие шаги (укажите в правильном порядке):</h2>
+<ol>
+<li>записать формулу интерполяционного многочлена, подставив в неё соответствующие разности;</li>
+<li>заполнить таблицу разностных отношений;</li>
+<li>найти оценку погрешности интерполирования;</li>
+<li>вычислить значение интерполяционного многочлена в точке x.</li>
+</ol>
+<p class="answer" aria-label="Ответ">2 → 1 → 4 → 3</p>
+</article>
+<article id="q10">
+<h2><span class="number">№10</span> Необходимо вычислить значение интерполяционного многочлена в точке x. Укажите интерполяционный многочлен, дающий наименьшую погрешность в каждом случае, сопоставив выражения в столбцах таблицы:</h2>
+<table aria-label="Задание на соответствие"><tbody>
+<tr><td><b>1.</b> точка x лежит правее узла x<sub>n</sub></td><td><b>A.</b> интерполяционный многочлен для интерполирования в начале таблицы</td></tr>
+<tr><td><b>2.</b> точка x находится в середине отрезка интерполирования</td><td><b>B.</b> интерполяционный многочлен для интерполирования в конце таблицы</td></tr>
+<tr><td><b>3.</b> точка x лежит левее узла x<sub>0</sub></td><td><b>C.</b> интерполяционные многочлены, вычисленные по формулам Гаусса</td></tr>
+</tbody></table>
+<p class="answer" aria-label="Ответ">1B, 2C, 3A</p>
+</article>
+<article id="q11">
+<h2><span class="number">№11</span> Используя раздельные разности можно вычислить приближенное значение ____ в точке.</h2>
+<p class="answer" aria-label="Ответ">производной функции</p>
+</article>
+<article id="q12">
+<h2><span class="number">№12</span> Упорядочите перечисленные ниже квадратурные формулы по возрастанию точности вычисления значения определенного интеграла:</h2>
+<ol>
+<li>формула трапеций</li>
+<li>формула прямоугольников</li>
+<li>формула парабол (Симпсона)</li>
+</ol>
+<p class="answer" aria-label="Ответ">2 → 1 → 3</p>
+</article>
+<article id="q13">
+<h2><span class="number">№13</span> Сопоставьте квадратурные формулы вычисления значения определенного интеграла с оценкой их погрешности в зависимости от n — числа частей деления отрезка интегрирования:</h2>
+<table aria-label="Задание на соответствие"><tbody>
+<tr><td><b>1.</b> формула трапеций</td><td><b>A.</b> 1/n<sup>4</sup></td></tr>
+<tr><td><b>2.</b> формула прямоугольников</td><td><b>B.</b> 1/n</td></tr>
+<tr><td><b>3.</b> формула парабол (Симпсона)</td><td><b>C.</b> 1/n<sup>2</sup></td></tr>
+</tbody></table>
+<p class="answer" aria-label="Ответ">2B, 1C, 3A</p>
+</article>
+<article id="q14">
+<h2><span class="number">№14</span> Деление отрезка интегрирования на n частей:</h2>
+<ol>
+<li class="correct">позволяет повысить точность вычислений по квадратурной формуле</li>
+<li>делает вычисления проще</li>
+<li class="correct">уменьшает погрешность вычислений</li>
+<li>не влияет на точность расчетов</li>
+</ol>
+<p class="answer" aria-label="Ответ">1, 3</p>
+</article>
+<article id="q15">
+<h2><span class="number">№15</span> Метод ____ позволяет априори вычислить количество итераций необходимых, чтобы приближенно найти корень уравнения с заданной точностью.</h2>
+<p class="answer" aria-label="Ответ">дихотомии или половинного деления</p>
+</article>
+<article id="q16">
+<h2><span class="number">№16</span> Для применения метода дихотомии или половинного деления необходимо определить отрезок [a, b] локализации корня уравнения f(x)=0. Сопоставьте выражения в столбцах таблицы:</h2>
+<table aria-label="Задание на соответствие"><tbody>
+<tr><td><b>1.</b> [a, b] содержит корень уравнения</td><td><b>A.</b> f(a)f(b)=0</td></tr>
+<tr><td><b>2.</b> [a, b] не содержит корень уравнения</td><td><b>B.</b> f(a)f(b)&lt;0</td></tr>
+<tr><td><b>3.</b> a, b являются хотя бы одним корнем уравнения</td><td><b>C.</b> f(a)f(b)&gt;0</td></tr>
+</tbody></table>
+<p class="answer" aria-label="Ответ">1B, 2C, 3A</p>
+</article>
+<article id="q17">
+<h2><span class="number">№17</span> Методы ____ решения нелинейного уравнения используют две итерационные точки для вычислений на итерации.</h2>
+<p class="answer" aria-label="Ответ">дихотомии и секущих</p>
+</article>
+<article id="q18">
+<h2><span class="number">№18</span> При определенных условиях сверхлинейную скорость сходимости итерационной последовательности к корню уравнения в его окрестности имеют методы ____.</h2>
+<p class="answer" aria-label="Ответ">Ньютона и секущих.</p>
+</article>
+<article id="q19">
+<h2><span class="number">№19</span> Сопоставьте методы решения уравнения и формулы:</h2>
+<table class="equations" aria-label="Задание на соответствие"><tbody>
+<tr><td><b>1.</b> метод дихотомии</td><td><b>A.</b> <span class="math">x<sub>n+1</sub> = (x<sub>n−1</sub> f(x<sub>n</sub>) − x<sub>n</sub> f(x<sub>n−1</sub>)) / (f(x<sub>n</sub>) − f(x<sub>n−1</sub>))</span></td></tr>
+<tr><td><b>2.</b> метод Ньютона</td><td><b>B.</b> <span class="math">x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>) / f′(x<sub>n</sub>), n = 0, 1, …</span></td></tr>
+<tr><td><b>3.</b> метод секущих</td><td><b>C.</b> <span class="math">ȳ = (x̄<sub>0</sub> + x̄<sub>−1</sub>) / 2</span>, если <span class="math">f(x̄<sub>−1</sub>) f(ȳ) &lt; 0</span>, то <span class="math">[x̄<sub>−1</sub>, x̄<sub>0</sub>] = [x̄<sub>−1</sub>, ȳ]</span>, иначе <span class="math">[x̄<sub>−1</sub>, x̄<sub>0</sub>] = [ȳ, x̄<sub>0</sub>]</span>.</td></tr>
+</tbody></table>
+<p class="answer" aria-label="Ответ">1C, 2B, 3A</p>
+</article>
+<article id="q20">
+<h2><span class="number">№20</span> Геометрическая интерпретация какого метода решения уравнения дана на рисунке?</h2>
+<div class="graph"><img width="281" height="238" src="data:image/png;base64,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" alt="График функции с касательными в точках x₀ и x₁">
+<ol>
+<li class="correct">касательных</li>
+<li class="correct">Ньютона</li>
+<li>дихотомии</li>
+<li>секущих</li>
+</ol></div>
+<p class="answer" aria-label="Ответ">1. касательных, 2. Ньютона</p>
+</article>
+<article id="q21">
+<h2><span class="number">№21</span> Геометрическая интерпретация какого метода решения уравнения дана на рисунке?</h2>
+<div class="graph"><img width="451" height="396" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcMAAAGMCAMAAAHmUQnDAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAMAUExURf///wAAAN7m3r29vUpSSvfv9+/v5pylpcXFxTEZKYRjUmNjWkJCSggACAgQCDExMVoZpVoZ7zGc5lqcMc4Zpc4Z79YZUs6cMXOc5lqtY4xjGZRa79ZaGZTeMZQZpZQZ79YZGZScMZTvY87OY1Le5lrOY1Kc5lqMY5TOY97W3oyMjDoQUrW1rc6UnBAQGb3e5pyc75zevffec9bO1msQUmsQGc6t5mNzc4Rze86M5pyUnClahClazhDvpSneECkZhCkZzhCtpSmcEAhahAhazhDOpQjeEAgZhAgZzhCMpQicEBkhIYSEezEQCM7vnM7OnFprpZRrpWsxUmsxGc5rzrVrUlprzs5rhBDv5lrvEM7vEFophFopzhCt5lqtEM4phM4pzrUpUs6tEGtjKZRrzrVrGZTvEJQphJQpzrUpGZStEFpSe5RSe4wQUowQGVpKpZRKpc5KzrVKUlpKzs5KhBDO5lrOEM7OEFoIhFoIzhCM5lqMEM4IhM4IzrUIUs6MEGtjCJRKzrVKGZTOEJQIhJQIzrUIGZSMEFpSUvfmvfe9vdatYylapSla7zHvpSneMSkZpSkZ7zGtpSmcMXPvpSnvY3OtpSmtY7WtY1LvpQjvY1KtpQitY9aMYwhapQha7zHOpQjeMQgZpQgZ7zGMpQicMXPOpSnOY3OMpSmMY7WMY1LOpQjOY1KMpQiMY/cQtUJjKfdaOoytcylrUhAQWhBrKfcZOvecOilCUhBCKZzv5pytzpzvnEI6EPdaEPcZEPecEPdaY/cZY/ecY0JjCIytUghrUhAQOhBrCAhCUhBCCJzO5pyMzpzOnM5r79ZrUs7vc3Pv5lpr71rvc85rpTHv5lrvMc7vMYwxUowxGc5K79ZKUs7vUnPO5lpK71rvUs5KpTHO5lrOMc7OMc7mxfcQ5vfeOvdCtfeUtffeEPdrtfdahPfF7/cZhPechEprUveU5ta1nPdC5oyMWvdr5s6cvff/Ovf/vd7v99733gAZCNa9vUpSY+///wAACAAAANGYRt8AAAEAdFJOU////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wBT9wclAAAACXBIWXMAACHVAAAh1QEEnLSdAAAejUlEQVR4Xu2dW3KjPLeGUQgCF9iMQ5SLXPSFKU8BZ15Mas8m999tfnc7tSUQNkchhBAS0dOVNuk0ES9LZy0tORuROgW9mo+9c4o5d0L6WcF7Z+w4V3pJ4b3z6HzSqxreO5OcXjzhvRPQzxecd3pnevGCN80H/XzBeWcqnubsO+Pq5/fy7zYTd345Pr3qwbzzL3JKMyJn4Bew04zLGwP8NffOV1adeyeL6Tsj+tll8s5L9eFWHw2m7qxLM79OeodXfcy4s5/Zegzf2SvGAwzeeaKfDfhyfFJ9tIokl076ctr/d+TOdkVa0al4Rp6W/sLme/lLP8epnrZOtDjSCw6oTlwCG2T0s8Hou63upD/+U320eN75fKrmnZVOXCb7Cbz4oZ/1nURoWl02LhqM1vE4zbL89wtTTc9y9M4KUuFw80qz/zxcDOUiPZn1XprgvoNFOn4imOMs0jCn8Aox0P5ygcarXiaFYB0jUhAgrrNx5S1UhtotKSd51RsxpjLk6bW1EXotmFbrOwPR+u+dfs6FlnZWL4bFQI+LC9HXQzvBLPpjVszcMjijEgTN/xvSTx5wv5LkrvLRqNm5k63eA6oHZ7NzDc3WzwHTPASrQpLqUE97iqGRfYth+Rx5pQt5/2PjXRahc52RY16IlnaRZySIvH2LZgCca0QzjhikphLtx4gj2kaIY1NcA/NTpHNbwXhzKTvFcpTC7FbLThF3IIdmpBrITvEw2YrJTRGi6V6uzBSvuJqe7mDJS5EMbhBH30xCimVTUGeXtd8qvDhujrtXnbU6JstS9BNc5Gd26BakCAPSVX0OHXh710s0troQ9Kq/JNBl0Vtt3FwPqtdM8dGw3z/6+Up5HNEUW1q+6CcXYim25rFmdgdFUmxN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" alt="График функции и прямая через две точки кривой">
+<ol>
+<li>касательных</li>
+<li>Ньютона</li>
+<li>дихотомии</li>
+<li class="correct">секущих</li>
+</ol></div>
+<p class="answer" aria-label="Ответ">4. секущих</p>
+</article>
+<article id="q22">
+<h2><span class="number">№22</span> Что такое интерполяция?</h2>
+<p class="answer" aria-label="Ответ">Интерполяция — это метод оценки значения функции на основе известных значений функции в других точках</p>
+</article>
+<article id="q23">
+<h2><span class="number">№23</span> Что такое узлы в контексте интерполяции?</h2>
+<p class="answer" aria-label="Ответ">Значения функции в точках</p>
+</article>
+<article id="q24">
+<h2><span class="number">№24</span> Что называется погрешностью интерполяции?</h2>
+<p class="answer" aria-label="Ответ">Погрешность интерполяции — это разница между истинным значением функции и интерполированным значением</p>
+</article>
+<article id="q25">
+<h2><span class="number">№25</span> Что такое численное интегрирование?</h2>
+<p class="answer" aria-label="Ответ">Численное интегрирование — это метод получения приближенных значений определенного интеграла</p>
+</article>
+<article id="q26">
+<h2><span class="number">№26</span> Какова основная идея метода трапеций?</h2>
+<p class="answer" aria-label="Ответ">Метод трапеций использует трапеции для аппроксимации области под графиком функции</p>
+</article>
+<article id="q27">
+<h2><span class="number">№27</span> Что такое метод Симпсона?</h2>
+<p class="answer" aria-label="Ответ">Метод Симпсона — это метод численного интегрирования, который использует параболы для аппроксимации функции на интервале</p>
+</article>
+<article id="q28">
+<h2><span class="number">№28</span> Что такое погрешность численного интегрирования?</h2>
+<p class="answer" aria-label="Ответ">Погрешность численного интегрирования — это разница между истинным значением интеграла и найденным приближенным значением</p>
+</article>
+<article id="q29">
+<h2><span class="number">№29</span> Каков принцип работы метода прямоугольников?</h2>
+<p class="answer" aria-label="Ответ">Метод прямоугольников аппроксимирует область под графиком функции, используя прямоугольники</p>
+</article>
+<article id="q30">
+<h2><span class="number">№30</span> Когда необходимо использовать численное интегрирование?</h2>
+<p class="answer" aria-label="Ответ">Численное интегрирование применяют для функций не имеющих первообразных</p>
+</article>
+<article id="q31">
+<h2><span class="number">№31</span> Что такое метод Ньютона в контексте численного решения уравнений?</h2>
+<p class="answer" aria-label="Ответ">Метод Ньютона — это итерационный процесс, который использует производную функции, начиная с начального приближения</p>
+</article>
+<article id="q32">
+<h2><span class="number">№32</span> В каких случаях метод Ньютона может не сходиться к корню уравнения?</h2>
+<p class="answer" aria-label="Ответ">Метод может не сходиться, если производная вблизи корня равна нулю или если начальное приближение далеко от истинного корня</p>
+</article>
+<article id="q33">
+<h2><span class="number">№33</span> Каковы преимущества метода секущих по сравнению с методом Ньютона?</h2>
+<p class="answer" aria-label="Ответ">Метод секущих не требует вычисления производной, что может быть полезно для функций, где производная трудно вычисляется</p>
+</article>
+<article id="q34">
+<h2><span class="number">№34</span> Что необходимо сделать, чтобы использовать метод Ньютона для нелинейного уравнения?</h2>
+<p class="answer" aria-label="Ответ">Необходимо выбрать начальное приближение и вычислить значение функции и её производной в этой точке</p>
+</article>
+<article id="q35">
+<h2><span class="number">№35</span> Какой критерий остановки можно использовать для итерационных методов нахождения корней?</h2>
+<p class="answer" aria-label="Ответ">Сравнение абсолютной разности между последовательными итерациями с заданной точностью</p>
+</article>
+<article id="q36">
+<h2><span class="number">№36</span> Что такое метод дихотомии?</h2>
+<p class="answer" aria-label="Ответ">Это численный метод поиска корней уравнения, основанный на делении отрезка пополам и выборе половины, в которой содержится корень</p>
+</article>
+<article id="q37">
+<h2><span class="number">№37</span> Какое условие должно быть выполнено для применения метода дихотомии на отрезке?</h2>
+<p class="answer" aria-label="Ответ">Функция должна быть непрерывной на заданном отрезке, и значения функции на его концах должны иметь разные знаки</p>
+</article>
+<article id="q38">
+<h2><span class="number">№38</span> Какой индикатор указывает на приближение к корню при использовании метода дихотомии?</h2>
+<p class="answer" aria-label="Ответ">Уменьшение длины интервала при итерациях</p>
+</article>
+<article id="q39">
+<h2><span class="number">№39</span> В каких случаях метод дихотомии не будет работать?</h2>
+<p class="answer" aria-label="Ответ">Если функция не непрерывна на интервале или если значения функции на концах интервала имеют одинаковый знак</p>
+</article>
+<article id="q40">
+<h2><span class="number">№40</span> Какова скорость сходимости метода дихотомии?</h2>
+<p class="answer" aria-label="Ответ">Метод дихотомии имеет линейную скорость сходимости (приближается к корню с постоянной скоростью)</p>
+</article>
+<article id="q41">
+<h2><span class="number">№41</span> Что такое система линейных уравнений?</h2>
+<p class="answer" aria-label="Ответ">Система линейных уравнений — это совокупность уравнений, в которых все неизвестные находятся в первой степени</p>
+</article>
+<article id="q42">
+<h2><span class="number">№42</span> Укажите последовательность шагов необходимых для того, чтобы решить систему линейных уравнений Ax=b методом простой итерации:</h2>
+<ol>
+<li>представить матрицу А в виде суммы двух матриц B и С;</li>
+<li>выбрать начальное приближение к решению системы вектор x<sub>0</sub>;</li>
+<li>проверить удовлетворяет ли очередное приближение к решению вектор x<sub>n+1</sub> критерию останова;</li>
+<li>вычислить очередное приближение вектор x<sub>n+1</sub>=B<sup>−1</sup>b - B<sup>−1</sup>Cx<sub>n</sub></li>
+</ol>
+<p class="answer" aria-label="Ответ">2 → 1 → 4 → 3</p>
+</article>
+<article id="q43">
+<h2><span class="number">№43</span> Сопоставьте типы матриц специального вида и соответствующие им обозначения в столбцах таблицы:</h2>
+<table aria-label="Задание на соответствие"><tbody>
+<tr><td><b>1.</b> верхняя треугольная матрица</td><td><b>A.</b> Q, H</td></tr>
+<tr><td><b>2.</b> нижняя треугольная матрица</td><td><b>B.</b> D</td></tr>
+<tr><td><b>3.</b> диагональная матрица</td><td><b>C.</b> L</td></tr>
+<tr><td><b>4.</b> Ортогональная матрица</td><td><b>D.</b> U, R</td></tr>
+</tbody></table>
+<p class="answer" aria-label="Ответ">1D, 2C, 3B, 4A</p>
+</article>
+<article id="q44">
+<h2><span class="number">№44</span> Укажите последовательность шагов для того, чтобы решить систему линейных уравнений Ax=b, используя LU разложение матрицы A:</h2>
+<ol>
+<li>найти вектор x, решив систему уравнений Ux=y;</li>
+<li>представить матрицу А в виде произведения двух матриц L и U;</li>
+<li>проверить удовлетворяет ли найденное решение вектор x исходной системе уравнений;</li>
+<li>найти вектор y, решив систему уравнений Ly=b.</li>
+</ol>
+<p class="answer" aria-label="Ответ">2 → 4 → 1 → 3</p>
+</article>
+<article id="q45">
+<h2><span class="number">№45</span> Укажите последовательность шагов для того, чтобы решить систему линейных уравнений Ax=b, используя QR разложение матрицы A:</h2>
+<ol>
+<li>найти вектор y, решив систему уравнений Rx=Q<sup>T</sup>b.</li>
+<li>проверить удовлетворяет ли найденное решение вектор x исходной системе уравнений;</li>
+<li>представить матрицу А в виде произведения двух матриц Q и R;</li>
+</ol>
+<p class="answer" aria-label="Ответ">3 → 1 → 2</p>
+</article>
+<article id="q46">
+<h2><span class="number">№46</span> Какая последовательность действий соответствует алгоритму решения системы линейных уравнений Ax=b методом Гаусса? Укажите в правильном порядке:</h2>
+<ol>
+<li>с помощью элементов, стоящих на главной диагонали расширенной матрицы обнулить все элементы столбцов ниже главной диагонали, используя операции умножения строки матрицы на число и сложение строк матрицы;</li>
+<li>составить расширенную матрицу, добавив к матрице A в качестве столбца вектор b;</li>
+<li>проверить удовлетворяет ли найденное решение вектор x исходной системе уравнений;</li>
+<li>методом обратной подстановки вычислить последовательно координаты вектора x.</li>
+</ol>
+<p class="answer" aria-label="Ответ">2 → 1 → 4 → 3</p>
+</article>
+<article id="q47">
+<h2><span class="number">№47</span> Система линейных уравнений Ax=b может иметь различное количество решений либо не иметь их. Сопоставьте выражения в столбцах таблицы между собой:</h2>
+<table aria-label="Задание на соответствие"><tbody>
+<tr><td><b>1.</b> Определитель матрицы A не равен нулю</td><td><b>A.</b> система имеет бесконечное число решений</td></tr>
+<tr><td><b>2.</b> Определитель матрицы A равен нулю и система совместна</td><td><b>B.</b> существует единственное решение системы, равное нулевому вектору</td></tr>
+<tr><td><b>3.</b> Определитель матрицы A равен нулю и система несовместна</td><td><b>C.</b> существует единственное решение системы</td></tr>
+<tr><td><b>4.</b> Система однородная и определитель матрицы A не равен нулю</td><td><b>D.</b> система не имеет решений</td></tr>
+</tbody></table>
+<p class="answer" aria-label="Ответ">1C, 2A, 3D, 4B</p>
+</article>
+<article id="q48">
+<h2><span class="number">№48</span> Укажите последовательность действий, которые необходимо выполнить, чтобы получить оценку относительной погрешности решения системы линейных уравнений Ax=b в случае наличия погрешности Δb в правой части системы - векторе b:</h2>
+<ol>
+<li>вычислить число обусловленности ᴂ матрицы А;</li>
+<li>вычислить оценку относительной погрешности решения системы линейных уравнений;</li>
+<li>найти относительную погрешность правой части |Δb|/|b|;</li>
+<li>найти минимальное и максимальное собственные значения матрицы A;</li>
+</ol>
+<p class="answer" aria-label="Ответ">4 → 1 → 3 → 2 или 3 → 4 → 1 → 2</p>
+</article>
+<article id="q49">
+<h2><span class="number">№49</span> Сопоставьте выражения в столбцах таблицы между собой:</h2>
+<table aria-label="Задание на соответствие"><tbody>
+<tr><td><b>1.</b> вектор градиент функции нескольких переменных</td><td><b>A.</b> линия, в которой функция принимает равные значения</td></tr>
+<tr><td><b>2.</b> вектор антиградиент функции нескольких переменных</td><td><b>B.</b> направление наибольшего возрастания функции в точке</td></tr>
+<tr><td><b>3.</b> линия уровня функции двух переменных</td><td><b>C.</b> u(x,y,z)=const</td></tr>
+<tr><td><b>4.</b> поверхность уровня функции нескольких переменных u(x,y,z)</td><td><b>D.</b> направление наискорейшего убывания функции в точке</td></tr>
+</tbody></table>
+<p class="answer" aria-label="Ответ">1B, 2D, 3A, 4C</p>
+</article>
+<article id="q50">
+<h2><span class="number">№50</span> Укажите правильную последовательность шагов метода наискорейшего градиентного спуска для решения системы линейных уравнений Ax=b:</h2>
+<ol>
+<li>оценить точность полученного приближения - вектор x<sub>k+1</sub>;</li>
+<li>выбрать приближение – вектор x<sub>0</sub> и точность вычисления приближенного решения ε;</li>
+<li>если |Ax<sub>k+1</sub>-b|&lt;ε, то x<sub>k+1</sub> – искомое приближенное решение;</li>
+<li>вычислить вектор x<sub>k+1</sub>= x<sub>k</sub> - λ<sub>k</sub> grad(F(x<sub>k</sub>))</li>
+</ol>
+<p class="answer" aria-label="Ответ">2 → 4 → 1 → 3</p>
+</article>
+</main>
+</body>
+</html>
